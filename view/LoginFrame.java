@@ -53,7 +53,7 @@ public class LoginFrame extends JFrame {
         JTextArea demo = new JTextArea("Akun demo:\n"
                 + "  Warga  -> username: budi    | password: warga123 (Mitra Bandung)\n"
                 + "  Warga  -> username: siti    | password: warga123 (Mitra Jakarta)\n"
-                + "  Mitra  -> username: mitra   | password: mitra123 (Bandung)\n"
+                + "  Mitra  -> username: mitra   | password: mitra123 (Bandung)"
                 + "  Mitra  -> username: mitra2  | password: mitra123 (Jakarta)");
         demo.setEditable(false);
         demo.setOpaque(false);

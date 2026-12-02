@@ -23,6 +23,7 @@ public class RegistrasiPanel extends JPanel {
     private final JTextField tfKota = new JTextField(20);
     private final JTextField tfKec = new JTextField(20);
     private final JTextField tfKel = new JTextField(20);
+    private final JTextField tfModalAwal = new JTextField(20);
 
     // Field khusus Warga (dropdown provinsi mitra terdaftar -> dropdown mitra terdekat)
     private final JComboBox<String> cbProvinsi = new JComboBox<>();
@@ -46,6 +47,7 @@ public class RegistrasiPanel extends JPanel {
             UIUtil.addRow(this, r++, "Kota/Kabupaten", tfKota);
             UIUtil.addRow(this, r++, "Kecamatan", tfKec);
             UIUtil.addRow(this, r++, "Kelurahan", tfKel);
+            UIUtil.addRow(this, r++, "Modal Awal (Rp)", tfModalAwal);
         } else {
             cbMitraTerdekat.setRenderer(new DefaultListCellRenderer() {
                 @Override
@@ -91,7 +93,7 @@ public class RegistrasiPanel extends JPanel {
         g.gridx = 0;
         g.gridy = r + 1;
         g.gridwidth = 2;
-        g.insets = new Insets(5, 8, 5, 8);
+        g.insets = new Insets(0, 8, 5, 8);
         add(tip, g);
 
         muatWilayah();
@@ -137,12 +139,14 @@ public class RegistrasiPanel extends JPanel {
             String konfirmasiPass = new String(pfKonfirmasiPassword.getPassword());
             if (modeMitra) {
                 repo.registerMitra(tfNama.getText(), tfUsername.getText(), pass, konfirmasiPass,
-                        tfAlamat.getText(), tfProv.getText(), tfKota.getText(), tfKec.getText(), tfKel.getText());
+                        tfAlamat.getText(), tfProv.getText(), tfKota.getText(), tfKec.getText(), tfKel.getText(),
+                        tfModalAwal.getText());
                 tfAlamat.setText("");
                 tfProv.setText("");
                 tfKota.setText("");
                 tfKec.setText("");
                 tfKel.setText("");
+                tfModalAwal.setText("");
             } else {
                 Mitra mitraDipilih = (Mitra) cbMitraTerdekat.getSelectedItem();
                 repo.registerWarga(tfNama.getText(), tfUsername.getText(), pass, konfirmasiPass, mitraDipilih);

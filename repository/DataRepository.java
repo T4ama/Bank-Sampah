@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Set;
 
 public class DataRepository {
+    public static final double MINIMAL_MODAL_AWAL_MITRA = 5_000_000.0;
     private final Map<String, User> users = new LinkedHashMap<>();
     private final List<Wilayah> daftarWilayah = new ArrayList<>();
     private final List<Sampah> katalogSampah = new ArrayList<>();
@@ -111,16 +112,35 @@ public class DataRepository {
     }
 
     public Mitra registerMitra(String nama, String username, String password, String alamat,
-                               String prov, String kota, String kec, String kel) {
-        return registerMitra(nama, username, password, password, alamat, prov, kota, kec, kel);
+                               String prov, String kota, String kec, String kel, double modalAwal) {
+        validasiAkun(nama, username, password, password);
+        FormatUtil.wajibIsi(alamat, "Alamat");
+        if (modalAwal <= MINIMAL_MODAL_AWAL_MITRA) {
+            throw new ValidasiException("Modal awal harus lebih besar dari " + FormatUtil.rp(MINIMAL_MODAL_AWAL_MITRA));
+        }
+        Wilayah w = cariAtauBuatWilayah(prov, kota, kec, kel);
+        Mitra mitra = new Mitra(nextUserId(), nama.trim(), w, username.trim(), password, alamat.trim());
+        mitra.tambahSaldo(modalAwal);
+        for (Sampah katalog : katalogSampah) {
+            mitra.tambahSampah(new Sampah(katalog.getIdSampah(), katalog.getNamaSampah(),
+                    katalog.getKategori(), katalog.getSatuan(), katalog.getHargaPerKg(), 0, katalog.getStokMinimum()));
+        }
+        simpanUser(mitra);
+        return mitra;
     }
 
     public Mitra registerMitra(String nama, String username, String password, String konfirmasiPassword,
-                               String alamat, String prov, String kota, String kec, String kel) {
+                               String alamat, String prov, String kota, String kec, String kel,
+                               String modalAwalTeks) {
         validasiAkun(nama, username, password, konfirmasiPassword);
         FormatUtil.wajibIsi(alamat, "Alamat");
+        double modalAwal = FormatUtil.parseDouble(modalAwalTeks, "Modal awal");
+        if (modalAwal < MINIMAL_MODAL_AWAL_MITRA) {
+            throw new ValidasiException("Modal awal minimal " + FormatUtil.rp(MINIMAL_MODAL_AWAL_MITRA) + ".");
+        }
         Wilayah w = cariAtauBuatWilayah(prov, kota, kec, kel);
         Mitra mitra = new Mitra(nextUserId(), nama.trim(), w, username.trim(), password, alamat.trim());
+        mitra.tambahSaldo(modalAwal);
         for (Sampah katalog : katalogSampah) {
             mitra.tambahSampah(new Sampah(katalog.getIdSampah(), katalog.getNamaSampah(),
                     katalog.getKategori(), katalog.getSatuan(), katalog.getHargaPerKg(), 0, katalog.getStokMinimum()));
@@ -221,7 +241,8 @@ public class DataRepository {
     }
 
     // --- Transaksi Setoran, Tarik Tunai, Produksi & Penjualan ---
-    public SetoranSampah prosesSetoranMultiItem(Mitra mitra, Warga warga, List<ItemSampah> daftarItem) {
+    public SetoranSampah prosesSetoranMultiItem(Mitra mitra, Warga warga, List<ItemSampah> daftarItem)
+            throws SaldoTidakCukupException {
         if (mitra == null) throw new ValidasiException("Mitra wajib diisi.");
         if (warga == null) throw new ValidasiException("Pilih warga penyetor terlebih dahulu.");
         if (!mitra.memilikiWarga(warga)) {
@@ -244,7 +265,8 @@ public class DataRepository {
         return prosesSetoran(mitra, warga, keranjang);
     }
 
-    public SetoranSampah prosesSetoran(Mitra mitra, Warga warga, Map<Sampah, Double> keranjang) {
+    public SetoranSampah prosesSetoran(Mitra mitra, Warga warga, Map<Sampah, Double> keranjang)
+            throws SaldoTidakCukupException {
         SetoranSampah setoran = new SetoranSampah(nextSetoranId(), mitra, warga, keranjang);
         mitra.inputSetoran(setoran);
         return setoran;
@@ -375,9 +397,9 @@ public class DataRepository {
         );
 
         Mitra mitraBandung = registerMitra("Bank Sampah Hijau", "mitra", "mitra123", "Jl. Dago No. 10",
-                "Jawa Barat", "Bandung", "Coblong", "Dago");
+                "Jawa Barat", "Bandung", "Coblong", "Dago", 10_000_000);
         Mitra mitraJakarta = registerMitra("Bank Sampah Tebet Bersih", "mitra2", "mitra123", "Jl. Tebet Raya No. 25",
-                "DKI Jakarta", "Jakarta Selatan", "Tebet", "Tebet Barat");
+                "DKI Jakarta", "Jakarta Selatan", "Tebet", "Tebet Barat", 7_500_000);
 
         Warga budi = registerWarga("Budi Santoso", "budi", "warga123", mitraBandung);
         registerWarga("Siti Aminah", "siti", "warga123", mitraJakarta);
@@ -388,11 +410,11 @@ public class DataRepository {
         keranjang.put(mitraBandung.getDaftarSampah().get(2), 8.0);
         keranjang.put(mitraBandung.getDaftarSampah().get(3), 5.0);
         keranjang.put(mitraBandung.getDaftarSampah().get(4), 6.0);
-        prosesSetoran(mitraBandung, budi, keranjang);
 
         try {
+            prosesSetoran(mitraBandung, budi, keranjang);
             prosesProduksi(mitraBandung, bpPot, "1", new ArrayList<>());
-        } catch (StokTidakCukupException ignored) {
+        } catch (SaldoTidakCukupException | StokTidakCukupException ignored) {
         }
     }
 }

@@ -1,5 +1,6 @@
 package model;
 
+import exception.SaldoTidakCukupException;
 import exception.ValidasiException;
 
 import java.time.LocalDateTime;
@@ -51,8 +52,9 @@ public class SetoranSampah implements Transaksi {
     public Mitra getMitra() { return mitra; }
     public Warga getWarga() { return warga; }
 
-    public void prosesSetoran() {
+    public void prosesSetoran() throws SaldoTidakCukupException {
         if (sudahDiproses) throw new ValidasiException("Setoran #" + idSetoran + " sudah diproses.");
+        mitra.kurangiSaldo(totalHarga);
         for (DetailSetoran d : daftarDetail) {
             d.getSampah().tambahStok(d.getBerat());
         }
@@ -85,7 +87,7 @@ public class SetoranSampah implements Transaksi {
         sb.append("------------------------------------\n");
         sb.append(String.format("Total Berat : %s%n", FormatUtil.kg(totalBerat)));
         sb.append(String.format("Total Saldo : %s%n", FormatUtil.rp(totalHarga)));
-        sb.append("====================================");
+        sb.append("====================================\n");
         return sb.toString();
     }
 

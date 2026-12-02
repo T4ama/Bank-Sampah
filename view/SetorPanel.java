@@ -1,5 +1,6 @@
 package view;
 
+import exception.SaldoTidakCukupException;
 import exception.ValidasiException;
 import model.FormatUtil;
 import model.ItemSampah;
@@ -180,7 +181,7 @@ public class SetorPanel extends JPanel {
             resetForm();
             onChange.run();
             UIUtil.showStruk(this, setoran.cetakStruk());
-        } catch (ValidasiException ex) {
+        } catch (SaldoTidakCukupException | ValidasiException ex) {
             UIUtil.error(this, ex.getMessage());
         }
     }

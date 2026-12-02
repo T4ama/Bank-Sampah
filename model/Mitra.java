@@ -1,5 +1,6 @@
 package model;
 
+import exception.SaldoTidakCukupException;
 import exception.StokTidakCukupException;
 import exception.ValidasiException;
 
@@ -73,7 +74,7 @@ public class Mitra extends User {
         return baru;
     }
 
-    public void inputSetoran(SetoranSampah setoran) {
+    public void inputSetoran(SetoranSampah setoran) throws SaldoTidakCukupException {
         if (setoran.getMitra() != this) throw new ValidasiException("Setoran bukan milik mitra ini.");
         if (!memilikiWarga(setoran.getWarga())) {
             throw new ValidasiException("Warga " + setoran.getWarga().getNama() + " tidak terdaftar pada mitra ini.");
@@ -94,6 +95,15 @@ public class Mitra extends User {
     public void tambahSaldo(double jumlah) {
         if (jumlah <= 0) throw new ValidasiException("Jumlah saldo harus lebih dari 0.");
         saldo += jumlah;
+    }
+
+    public void kurangiSaldo(double jumlah) throws SaldoTidakCukupException {
+        if (jumlah <= 0) throw new ValidasiException("Jumlah pengurangan saldo harus lebih dari 0.");
+        if (jumlah > saldo) {
+            throw new SaldoTidakCukupException("Saldo mitra tidak mencukupi untuk membayar setoran warga (saldo mitra: "
+                    + FormatUtil.rp(saldo) + ", total setoran: " + FormatUtil.rp(jumlah) + ").");
+        }
+        saldo -= jumlah;
     }
 
     public List<Transaksi> getSemuaTransaksi() {
