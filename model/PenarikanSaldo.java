@@ -47,7 +47,7 @@ public class PenarikanSaldo implements Transaksi {
         sb.append(String.format("Saldo Awal    : %s%n", FormatUtil.rp(saldoSebelum)));
         sb.append(String.format("Jumlah Tarik  : %s%n", FormatUtil.rp(nominal)));
         sb.append(String.format("Saldo Akhir   : %s%n", FormatUtil.rp(saldoSesudah)));
-        sb.append("=====================================\n");
+        sb.append("=====================================");
         return sb.toString();
     }
 

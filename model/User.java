@@ -34,6 +34,7 @@ public abstract class User {
         sedangLogin = false;
     }
 
+    public abstract String getLokasiLengkap();
     public abstract String tampilkanDashboard();
     public abstract String getPeran();
 

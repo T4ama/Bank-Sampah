@@ -20,6 +20,9 @@ public class SetoranSampah implements Transaksi {
 
     public SetoranSampah(int idSetoran, Mitra mitra, Warga warga, Map<Sampah, Double> daftarSampah) {
         if (mitra == null || warga == null) throw new ValidasiException("Mitra dan warga wajib diisi.");
+        if (!mitra.memilikiWarga(warga)) {
+            throw new ValidasiException("Warga " + warga.getNama() + " tidak terdaftar pada mitra " + mitra.getNama() + ".");
+        }
         if (daftarSampah == null || daftarSampah.isEmpty()) {
             throw new ValidasiException("Minimal harus terdapat satu item sampah.");
         }
@@ -82,7 +85,7 @@ public class SetoranSampah implements Transaksi {
         sb.append("------------------------------------\n");
         sb.append(String.format("Total Berat : %s%n", FormatUtil.kg(totalBerat)));
         sb.append(String.format("Total Saldo : %s%n", FormatUtil.rp(totalHarga)));
-        sb.append("====================================\n");
+        sb.append("====================================");
         return sb.toString();
     }
 

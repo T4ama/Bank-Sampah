@@ -59,7 +59,7 @@ public class PenjualanProduk implements Transaksi {
         sb.append(String.format("%s: %d x %s%n", kerajinan.getNamaKerajinan(), jumlahTerjual, FormatUtil.rp(hargaSatuan)));
         sb.append("--------------------------------------\n");
         sb.append(String.format("Total         : %s%n", FormatUtil.rp(totalPenjualan)));
-        sb.append("======================================\n");
+        sb.append("======================================");
         return sb.toString();
     }
 

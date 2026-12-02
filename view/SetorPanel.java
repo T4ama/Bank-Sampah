@@ -7,8 +7,7 @@ import model.Mitra;
 import model.Sampah;
 import model.SetoranSampah;
 import model.Warga;
-import service.InputParser;
-import service.ServiceContext;
+import repository.DataRepository;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -19,7 +18,7 @@ import java.util.List;
 
 public class SetorPanel extends JPanel {
     private final Mitra mitra;
-    private final ServiceContext ctx;
+    private final DataRepository repo;
     private final Runnable onChange;
 
     private final JComboBox<Warga> cbWarga = new JComboBox<>();
@@ -31,15 +30,15 @@ public class SetorPanel extends JPanel {
     private final JLabel lblTotalSaldo = new JLabel("Total Saldo Diperoleh: Rp 0");
     private final JButton btnProses = new JButton("Konfirmasi & Simpan Setoran");
 
-    public SetorPanel(Mitra mitra, ServiceContext ctx, Runnable onChange) {
+    public SetorPanel(Mitra mitra, DataRepository repo, Runnable onChange) {
         this.mitra = mitra;
-        this.ctx = ctx;
+        this.repo = repo;
         this.onChange = onChange;
         setLayout(new BorderLayout(8, 8));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JPanel formWarga = new JPanel(new GridBagLayout());
-        formWarga.setBorder(BorderFactory.createTitledBorder("1. Informasi Warga Penyetor"));
+        formWarga.setBorder(BorderFactory.createTitledBorder("1. Informasi Warga Penyetor (Warga Terdaftar di Mitra Ini)"));
         UIUtil.addRow(formWarga, 0, "Pilih Warga", cbWarga);
         UIUtil.addRow(formWarga, 1, "Detail Warga", lblInfoWarga);
         cbWarga.addActionListener(e -> perbaruiInfoWarga());
@@ -93,7 +92,8 @@ public class SetorPanel extends JPanel {
     public final void refresh() {
         Object wargaTerpilih = cbWarga.getSelectedItem();
         cbWarga.removeAllItems();
-        for (Warga w : ctx.repo.semuaWarga()) {
+        // Hanya tampilkan warga yang terdaftar pada mitra ini
+        for (Warga w : repo.getWargaByMitra(mitra)) {
             cbWarga.addItem(w);
         }
         if (wargaTerpilih != null) {
@@ -109,9 +109,9 @@ public class SetorPanel extends JPanel {
     private void perbaruiInfoWarga() {
         Warga w = (Warga) cbWarga.getSelectedItem();
         if (w == null) {
-            lblInfoWarga.setText("Belum ada warga terdaftar.");
+            lblInfoWarga.setText("Belum ada warga yang terdaftar pada mitra ini.");
         } else {
-            lblInfoWarga.setText("<html>Nama: <b>" + w.getNama() + "</b> | Wilayah: " + w.getWilayah()
+            lblInfoWarga.setText("<html>Nama: <b>" + w.getNama() + "</b> | Lokasi: " + w.getWilayah()
                     + " | Saldo Saat Ini: <b>" + FormatUtil.rp(w.getSaldo()) + "</b></html>");
         }
     }
@@ -160,7 +160,7 @@ public class SetorPanel extends JPanel {
     private void simpanSetoran() {
         Warga warga = (Warga) cbWarga.getSelectedItem();
         if (warga == null) {
-            UIUtil.error(this, "Pilih warga penyetor terlebih dahulu.");
+            UIUtil.error(this, "Tidak ada warga terdaftar di mitra ini untuk disetorkan.");
             return;
         }
 
@@ -172,11 +172,11 @@ public class SetorPanel extends JPanel {
                 if (s == null) {
                     throw new ValidasiException("Silakan pilih jenis sampah terlebih dahulu (baris #" + (i + 1) + ").");
                 }
-                double berat = InputParser.parseDouble(baris.tfBerat.getText(), "Berat sampah baris #" + (i + 1));
+                double berat = FormatUtil.parseDouble(baris.tfBerat.getText(), "Berat sampah baris #" + (i + 1));
                 daftarInput.add(new ItemSampah(s, berat));
             }
 
-            SetoranSampah setoran = ctx.setoranService.prosesMultiItem(mitra, warga, daftarInput);
+            SetoranSampah setoran = repo.prosesSetoranMultiItem(mitra, warga, daftarInput);
             resetForm();
             onChange.run();
             UIUtil.showStruk(this, setoran.cetakStruk());
@@ -238,7 +238,7 @@ public class SetorPanel extends JPanel {
             }
             lblHarga.setText("Harga: " + FormatUtil.rp(s.getHargaPerKg()) + "/" + s.getSatuan());
             double b = getBeratValid();
-            double sub = ctx.setoranService.hitungSubtotalItem(s, b);
+            double sub = (b > 0) ? s.getHargaPerKg() * b : 0.0;
             lblSubtotal.setText("Subtotal: " + FormatUtil.rp(sub));
         }
 
@@ -255,7 +255,8 @@ public class SetorPanel extends JPanel {
 
         double getSubtotalValid() {
             Sampah s = (Sampah) cbSampah.getSelectedItem();
-            return ctx.setoranService.hitungSubtotalItem(s, getBeratValid());
+            double b = getBeratValid();
+            return (s != null && b > 0) ? s.getHargaPerKg() * b : 0.0;
         }
     }
 }

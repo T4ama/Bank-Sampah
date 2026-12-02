@@ -1,34 +1,34 @@
 package view;
 
 import model.Mitra;
-import service.ServiceContext;
+import repository.DataRepository;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class MitraDashboardFrame extends JFrame {
     private final Mitra mitra;
-    private final ServiceContext ctx;
+    private final DataRepository repo;
     private final JPanel header = new JPanel(new BorderLayout());
     private final SetorPanel setorPanel;
     private final ProduksiPanel produksiPanel;
     private final PenjualanPanel penjualanPanel;
     private final InventarisPanel inventarisPanel;
 
-    public MitraDashboardFrame(Mitra mitra, ServiceContext ctx) {
+    public MitraDashboardFrame(Mitra mitra, DataRepository repo) {
         super("Dashboard Mitra - " + mitra.getNama());
         this.mitra = mitra;
-        this.ctx = ctx;
+        this.repo = repo;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(1000, 700);
+        setSize(1020, 720);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
 
         Runnable semua = this::refreshSemua;
-        setorPanel = new SetorPanel(mitra, ctx, semua);
-        produksiPanel = new ProduksiPanel(mitra, ctx, semua);
-        penjualanPanel = new PenjualanPanel(mitra, ctx, semua);
-        inventarisPanel = new InventarisPanel(mitra, ctx);
+        setorPanel = new SetorPanel(mitra, repo, semua);
+        produksiPanel = new ProduksiPanel(mitra, repo, semua);
+        penjualanPanel = new PenjualanPanel(mitra, repo, semua);
+        inventarisPanel = new InventarisPanel(mitra);
 
         JButton btnLogout = new JButton("Logout");
         btnLogout.addActionListener(e -> logout());
@@ -74,6 +74,6 @@ public class MitraDashboardFrame extends JFrame {
     private void logout() {
         mitra.logout();
         dispose();
-        new LoginFrame(ctx).setVisible(true);
+        new LoginFrame(repo).setVisible(true);
     }
 }

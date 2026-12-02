@@ -5,22 +5,22 @@ import exception.ValidasiException;
 import model.Mitra;
 import model.PenjualanProduk;
 import model.ProdukDaurUlang;
-import service.ServiceContext;
+import repository.DataRepository;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class PenjualanPanel extends JPanel {
     private final Mitra mitra;
-    private final ServiceContext ctx;
+    private final DataRepository repo;
     private final Runnable onChange;
     private final JComboBox<ProdukDaurUlang> cbProduk = new JComboBox<>();
     private final JTextField tfMarketplace = new JTextField(18);
     private final JTextField tfJumlah = new JTextField(6);
 
-    public PenjualanPanel(Mitra mitra, ServiceContext ctx, Runnable onChange) {
+    public PenjualanPanel(Mitra mitra, DataRepository repo, Runnable onChange) {
         this.mitra = mitra;
-        this.ctx = ctx;
+        this.repo = repo;
         this.onChange = onChange;
         setLayout(new BorderLayout(8, 8));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -56,7 +56,7 @@ public class PenjualanPanel extends JPanel {
 
     private void jual() {
         try {
-            PenjualanProduk p = ctx.penjualanService.jual(mitra, (ProdukDaurUlang) cbProduk.getSelectedItem(),
+            PenjualanProduk p = repo.prosesPenjualan(mitra, (ProdukDaurUlang) cbProduk.getSelectedItem(),
                     tfMarketplace.getText(), tfJumlah.getText());
             tfMarketplace.setText("");
             tfJumlah.setText("");

@@ -1,5 +1,4 @@
-import service.DataSeeder;
-import service.ServiceContext;
+import repository.DataRepository;
 import view.LoginFrame;
 
 import javax.swing.*;
@@ -16,9 +15,9 @@ public class Main {
                 }
             } catch (Exception ignored) {
             }
-            ServiceContext ctx = new ServiceContext();
-            DataSeeder.seed(ctx);
-            new LoginFrame(ctx).setVisible(true);
+            DataRepository repo = new DataRepository();
+            repo.seedDataAwal();
+            new LoginFrame(repo).setVisible(true);
         });
     }
 }

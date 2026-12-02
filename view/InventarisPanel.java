@@ -5,7 +5,6 @@ import model.Mitra;
 import model.ProdukDaurUlang;
 import model.Sampah;
 import model.Transaksi;
-import service.ServiceContext;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -14,7 +13,6 @@ import java.util.List;
 
 public class InventarisPanel extends JPanel {
     private final Mitra mitra;
-    private final ServiceContext ctx;
 
     private final JLabel lblRingkasanKpi = new JLabel();
     private final DefaultTableModel mSampah = UIUtil.readOnlyModel(
@@ -30,9 +28,8 @@ public class InventarisPanel extends JPanel {
     private final JTextField tfCari = new JTextField(16);
     private List<Transaksi> daftarTransaksi;
 
-    public InventarisPanel(Mitra mitra, ServiceContext ctx) {
+    public InventarisPanel(Mitra mitra) {
         this.mitra = mitra;
-        this.ctx = ctx;
         setLayout(new BorderLayout(8, 8));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
@@ -77,21 +74,21 @@ public class InventarisPanel extends JPanel {
     }
 
     public final void refresh() {
-        int totalWarga = ctx.repo.semuaWarga().size();
-        int totalMitra = ctx.repo.jumlahMitra();
-        double totalSampahKg = ctx.laporanService.totalBeratSampahTerkumpul(mitra);
-        int totalProdukUnit = ctx.laporanService.totalUnitProdukDaurUlang(mitra);
+        double totalSampahKg = mitra.getTotalBeratSampahTerkumpul();
+        int totalProdukUnit = mitra.getTotalUnitProdukDaurUlang();
         int jmlSetoran = mitra.getDaftarSetoran().size();
         int jmlProduksi = mitra.getDaftarProduksi().size();
-        double totalSaldoDiberikan = ctx.laporanService.totalPembayaranSetoran(mitra);
+        double totalSaldoDiberikan = mitra.getTotalPembayaranSetoran();
+        double totalPendapatan = mitra.getTotalPendapatanPenjualan();
 
+        // Hanya menampilkan ringkasan khusus milik mitra yang sedang login
         lblRingkasanKpi.setText("<html><b>Saldo Mitra: " + FormatUtil.rp(mitra.getSaldo()) + "</b>"
-                + " | Warga: <b>" + totalWarga + "</b> | Mitra: <b>" + totalMitra + "</b>"
-                + " | Sampah Terkumpul: <b>" + FormatUtil.kg(totalSampahKg) + "</b>"
-                + " | Stok Produk: <b>" + totalProdukUnit + " unit</b><br/>"
-                + "Transaksi Setoran: <b>" + jmlSetoran + "x</b> | Produksi: <b>" + jmlProduksi + "x</b>"
-                + " | Total Saldo Diberikan ke Warga: <b>" + FormatUtil.rp(totalSaldoDiberikan) + "</b>"
-                + " | Pendapatan Penjualan: <b>" + FormatUtil.rp(ctx.laporanService.totalPendapatanPenjualan(mitra)) + "</b></html>");
+                + " | Lokasi: <b>" + mitra.getLokasiLengkap() + "</b><br/>"
+                + "Sampah Terkumpul: <b>" + FormatUtil.kg(totalSampahKg) + "</b>"
+                + " | Stok Produk: <b>" + totalProdukUnit + " unit</b>"
+                + " | Transaksi Setoran: <b>" + jmlSetoran + "x</b> | Produksi: <b>" + jmlProduksi + "x</b><br/>"
+                + "Total Saldo Diberikan ke Warga: <b>" + FormatUtil.rp(totalSaldoDiberikan) + "</b>"
+                + " | Pendapatan Penjualan: <b>" + FormatUtil.rp(totalPendapatan) + "</b></html>");
 
         mSampah.setRowCount(0);
         for (Sampah s : mitra.getDaftarSampah()) {
@@ -117,7 +114,7 @@ public class InventarisPanel extends JPanel {
 
     private void muatTabelTransaksi() {
         String jenis = (String) cbFilterJenis.getSelectedItem();
-        daftarTransaksi = ctx.laporanService.filterTransaksi(mitra, jenis, tfCari.getText());
+        daftarTransaksi = mitra.filterTransaksi(jenis, tfCari.getText());
         mTransaksi.setRowCount(0);
         for (Transaksi t : daftarTransaksi) {
             mTransaksi.addRow(new Object[]{

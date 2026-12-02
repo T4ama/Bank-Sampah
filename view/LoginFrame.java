@@ -2,28 +2,28 @@ package view;
 
 import exception.ValidasiException;
 import model.User;
-import service.ServiceContext;
+import repository.DataRepository;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class LoginFrame extends JFrame {
-    private final ServiceContext ctx;
+    private final DataRepository repo;
     private final DashboardFactory dashboardFactory = new DashboardFactory();
     private final JTextField tfUsername = new JTextField(18);
     private final JPasswordField pfPassword = new JPasswordField(18);
 
-    public LoginFrame(ServiceContext ctx) {
+    public LoginFrame(DataRepository repo) {
         super("Bank Sampah - Masuk");
-        this.ctx = ctx;
+        this.repo = repo;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(520, 560);
+        setSize(540, 580);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
         add(UIUtil.header("Sistem Manajemen Bank Sampah", "Setor, daur ulang, dan jual dengan mudah"), BorderLayout.NORTH);
 
-        RegistrasiPanel regWarga = new RegistrasiPanel(ctx, false);
-        RegistrasiPanel regMitra = new RegistrasiPanel(ctx, true);
+        RegistrasiPanel regWarga = new RegistrasiPanel(repo, false);
+        RegistrasiPanel regMitra = new RegistrasiPanel(repo, true);
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Login", buatPanelLogin());
         tabs.addTab("Daftar Warga", regWarga);
@@ -51,9 +51,10 @@ public class LoginFrame extends JFrame {
         p.add(btn, g);
 
         JTextArea demo = new JTextArea("Akun demo:\n"
-                + "  Warga  -> username: budi   | password: warga123\n"
-                + "  Warga  -> username: siti   | password: warga123\n"
-                + "  Mitra  -> username: mitra  | password: mitra123");
+                + "  Warga  -> username: budi    | password: warga123 (Mitra Bandung)\n"
+                + "  Warga  -> username: siti    | password: warga123 (Mitra Jakarta)\n"
+                + "  Mitra  -> username: mitra   | password: mitra123 (Bandung)\n"
+                + "  Mitra  -> username: mitra2  | password: mitra123 (Jakarta)");
         demo.setEditable(false);
         demo.setOpaque(false);
         demo.setFont(UIUtil.FONT_MONO);
@@ -75,8 +76,8 @@ public class LoginFrame extends JFrame {
 
     private void login() {
         try {
-            User user = ctx.authService.login(tfUsername.getText(), new String(pfPassword.getPassword()));
-            JFrame dashboard = dashboardFactory.buat(user, ctx);
+            User user = repo.login(tfUsername.getText(), new String(pfPassword.getPassword()));
+            JFrame dashboard = dashboardFactory.buat(user, repo);
             pfPassword.setText("");
             dashboard.setVisible(true);
             dispose();

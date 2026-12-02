@@ -81,7 +81,7 @@ public class CatatanProduksi implements Transaksi {
         }
         sb.append("------------------------------------------\n");
         sb.append(String.format("Est. Nilai   : %s%n", FormatUtil.rp(hitungTotalNominal())));
-        sb.append("==========================================\n");
+        sb.append("==========================================");
         return sb.toString();
     }
 

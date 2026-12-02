@@ -7,7 +7,7 @@ import model.PenarikanSaldo;
 import model.SetoranSampah;
 import model.Transaksi;
 import model.Warga;
-import service.ServiceContext;
+import repository.DataRepository;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -15,7 +15,7 @@ import java.awt.*;
 
 public class WargaDashboardFrame extends JFrame {
     private final Warga warga;
-    private final ServiceContext ctx;
+    private final DataRepository repo;
     private final JLabel lblSaldo = new JLabel();
     private final JLabel lblRingkasan = new JLabel();
     private final JTextField tfNominal = new JTextField(14);
@@ -31,15 +31,15 @@ public class WargaDashboardFrame extends JFrame {
     private final JTabbedPane tabRiwayat = new JTabbedPane();
     private final JTextArea areaStruk = new JTextArea(8, 30);
 
-    public WargaDashboardFrame(Warga warga, ServiceContext ctx) {
+    public WargaDashboardFrame(Warga warga, DataRepository repo) {
         super("Dashboard Warga - " + warga.getNama());
         this.warga = warga;
-        this.ctx = ctx;
+        this.repo = repo;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(1020, 660);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(8, 8));
-        add(UIUtil.header("Dashboard Warga", warga.tampilkanDashboard()), BorderLayout.NORTH);
+        add(UIUtil.header("Dashboard Warga - " + warga.getNama(), warga.tampilkanDashboard()), BorderLayout.NORTH);
         add(buatKonten(), BorderLayout.CENTER);
         refresh();
     }
@@ -51,7 +51,7 @@ public class WargaDashboardFrame extends JFrame {
         UIUtil.addRow(kiri, r++, "Nama", new JLabel(warga.getNama()));
         UIUtil.addRow(kiri, r++, "Username", new JLabel(warga.getUsername()));
         UIUtil.addRow(kiri, r++, "Peran", new JLabel(warga.getPeran()));
-        UIUtil.addRow(kiri, r++, "Wilayah", new JLabel("<html>" + warga.getWilayah() + "</html>"));
+        UIUtil.addRow(kiri, r++, "Lokasi Lengkap", new JLabel("<html>" + warga.getLokasiLengkap() + "</html>"));
         lblSaldo.setFont(lblSaldo.getFont().deriveFont(Font.BOLD, 22f));
         lblSaldo.setForeground(UIUtil.HIJAU);
         UIUtil.addRow(kiri, r++, "Saldo", lblSaldo);
@@ -83,7 +83,7 @@ public class WargaDashboardFrame extends JFrame {
         JPanel bawah = new JPanel(new FlowLayout(FlowLayout.LEFT));
         bawah.add(btnLogout);
         kolomKiri.add(bawah, BorderLayout.SOUTH);
-        kolomKiri.setPreferredSize(new Dimension(340, 0));
+        kolomKiri.setPreferredSize(new Dimension(360, 0));
 
         tabelSetoran.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
@@ -118,7 +118,7 @@ public class WargaDashboardFrame extends JFrame {
 
     private void tarikTunai() {
         try {
-            PenarikanSaldo catatan = ctx.wargaService.prosesTarikTunai(warga, tfNominal.getText());
+            PenarikanSaldo catatan = repo.prosesTarikTunai(warga, tfNominal.getText());
             tfNominal.setText("");
             refresh();
             tabRiwayat.setSelectedIndex(1);
@@ -180,6 +180,6 @@ public class WargaDashboardFrame extends JFrame {
     private void logout() {
         warga.logout();
         dispose();
-        new LoginFrame(ctx).setVisible(true);
+        new LoginFrame(repo).setVisible(true);
     }
 }

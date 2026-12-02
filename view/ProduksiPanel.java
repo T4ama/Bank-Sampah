@@ -9,8 +9,7 @@ import model.FormatUtil;
 import model.ItemSampah;
 import model.Mitra;
 import model.Sampah;
-import service.InputParser;
-import service.ServiceContext;
+import repository.DataRepository;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -24,7 +23,7 @@ import java.util.Map;
 
 public class ProduksiPanel extends JPanel {
     private final Mitra mitra;
-    private final ServiceContext ctx;
+    private final DataRepository repo;
     private final Runnable onChange;
 
     private final JComboBox<BlueprintKerajinan> cbBlueprint = new JComboBox<>();
@@ -41,9 +40,9 @@ public class ProduksiPanel extends JPanel {
     private final List<BarisBahanTambahan> daftarBarisTambahan = new ArrayList<>();
     private final JButton btnProduksi = new JButton("Jalankan Produksi");
 
-    public ProduksiPanel(Mitra mitra, ServiceContext ctx, Runnable onChange) {
+    public ProduksiPanel(Mitra mitra, DataRepository repo, Runnable onChange) {
         this.mitra = mitra;
-        this.ctx = ctx;
+        this.repo = repo;
         this.onChange = onChange;
         setLayout(new BorderLayout(8, 8));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -53,9 +52,15 @@ public class ProduksiPanel extends JPanel {
 
         JPanel panelPilihBp = new JPanel(new BorderLayout(6, 0));
         panelPilihBp.add(cbBlueprint, BorderLayout.CENTER);
+
+        JPanel panelTombolBp = new JPanel(new FlowLayout(FlowLayout.RIGHT, 4, 0));
         JButton btnBpBaru = new JButton("+ Blueprint Baru");
         btnBpBaru.addActionListener(e -> bukaDialogBlueprintBaru());
-        panelPilihBp.add(btnBpBaru, BorderLayout.EAST);
+        JButton btnHapusBp = new JButton("Hapus Blueprint");
+        btnHapusBp.addActionListener(e -> hapusBlueprintTerpilih());
+        panelTombolBp.add(btnBpBaru);
+        panelTombolBp.add(btnHapusBp);
+        panelPilihBp.add(panelTombolBp, BorderLayout.EAST);
 
         UIUtil.addRow(formAtas, 0, "Blueprint Kerajinan", panelPilihBp);
         UIUtil.addRow(formAtas, 1, "Detail Produk", lblInfoBlueprint);
@@ -110,7 +115,7 @@ public class ProduksiPanel extends JPanel {
     public final void refresh() {
         BlueprintKerajinan terpilih = (BlueprintKerajinan) cbBlueprint.getSelectedItem();
         cbBlueprint.removeAllItems();
-        for (BlueprintKerajinan bp : ctx.produksiService.getDaftarBlueprint()) {
+        for (BlueprintKerajinan bp : repo.getSemuaBlueprint()) {
             cbBlueprint.addItem(bp);
         }
         if (terpilih != null) {
@@ -125,6 +130,30 @@ public class ProduksiPanel extends JPanel {
             baris.muatUlangSampah();
         }
         perbaruiSimulasi();
+    }
+
+    private void hapusBlueprintTerpilih() {
+        BlueprintKerajinan bp = (BlueprintKerajinan) cbBlueprint.getSelectedItem();
+        if (bp == null) {
+            UIUtil.error(this, "Pilih blueprint yang ingin dihapus terlebih dahulu.");
+            return;
+        }
+        int konfirmasi = JOptionPane.showConfirmDialog(
+                this,
+                "Yakin ingin menghapus blueprint '" + bp.getNamaProduk() + "' [" + bp.getIdBlueprint() + "]?",
+                "Konfirmasi Hapus Blueprint",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+        );
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            try {
+                repo.hapusBlueprint(bp);
+                refresh();
+                UIUtil.info(this, "Blueprint '" + bp.getNamaProduk() + "' berhasil dihapus.");
+            } catch (ValidasiException ex) {
+                UIUtil.error(this, ex.getMessage());
+            }
+        }
     }
 
     private void tambahBarisBahan() {
@@ -246,12 +275,12 @@ public class ProduksiPanel extends JPanel {
                 if (s == null) {
                     throw new ValidasiException("Pilih jenis sampah pada bahan tambahan baris #" + (i + 1) + ".");
                 }
-                double qty = InputParser.parseDouble(b.tfJumlah.getText(),
+                double qty = FormatUtil.parseDouble(b.tfJumlah.getText(),
                         "Jumlah bahan tambahan baris #" + (i + 1));
                 tambahan.add(new ItemSampah(s, qty));
             }
 
-            CatatanProduksi catatan = ctx.produksiService.produksiDariBlueprint(
+            CatatanProduksi catatan = repo.prosesProduksi(
                     mitra, bp, tfJumlahBatch.getText(), tambahan);
             tfJumlahBatch.setText("1");
             daftarBarisTambahan.clear();
@@ -286,7 +315,7 @@ public class ProduksiPanel extends JPanel {
             try {
                 Sampah s = (Sampah) cbBahan.getSelectedItem();
                 if (s == null) throw new ValidasiException("Pilih bahan baku terlebih dahulu.");
-                double q = InputParser.parseDouble(tfQtyBahan.getText(), "Kebutuhan bahan");
+                double q = FormatUtil.parseDouble(tfQtyBahan.getText(), "Kebutuhan bahan");
                 String sat = (String) cbSatuan.getSelectedItem();
                 resepSementara.add(new BahanBlueprint(s.getNamaSampah(), q, sat));
                 mTemp.addRow(new Object[]{s.getNamaSampah(), FormatUtil.angka(q), sat});
@@ -321,7 +350,7 @@ public class ProduksiPanel extends JPanel {
                 "Buat Blueprint Kerajinan Baru", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
         if (res == JOptionPane.OK_OPTION) {
             try {
-                BlueprintKerajinan baru = ctx.produksiService.buatBlueprintBaru(
+                BlueprintKerajinan baru = repo.buatBlueprintBaru(
                         tfNama.getText(), tfKategori.getText(), tfDeskripsi.getText(),
                         tfEstimasi.getText(), tfHarga.getText(), resepSementara);
                 refresh();
