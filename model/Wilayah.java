@@ -26,11 +26,6 @@ public class Wilayah {
                 && kecamatan.equalsIgnoreCase(kec) && kelurahan.equalsIgnoreCase(kel);
     }
 
-    public boolean samaDengan(Wilayah lain) {
-        if (lain == null) return false;
-        return sama(lain.provinsi, lain.kota, lain.kecamatan, lain.kelurahan);
-    }
-
     @Override
     public String toString() {
         return kelurahan + ", Kec. " + kecamatan + ", " + kota + ", Prov. " + provinsi;

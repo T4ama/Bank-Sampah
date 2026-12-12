@@ -16,11 +16,21 @@ public abstract class User {
         this.password = password;
     }
 
-    public int getIdUser() { return idUser; }
-    public String getNama() { return nama; }
-    public Wilayah getWilayah() { return wilayah; }
-    public String getUsername() { return username; }
-    public boolean isSedangLogin() { return sedangLogin; }
+    public int getIdUser() {
+        return idUser; 
+    }
+    public String getNama() {
+        return nama; 
+    }
+    public Wilayah getWilayah() {
+        return wilayah; 
+    }
+    public String getUsername() {
+        return username; 
+    }
+    public boolean isSedangLogin() {
+        return sedangLogin; 
+    }
 
     public boolean cekKredensial(String user, String pass) {
         return username.equalsIgnoreCase(user) && password.equals(pass);
