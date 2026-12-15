@@ -26,15 +26,33 @@ public class Mitra extends User {
         daftarWilayah.add(wilayah);
     }
 
-    public String getAlamat() { return alamat; }
-    public double getSaldo() { return saldo; }
-    public List<Wilayah> getDaftarWilayah() { return Collections.unmodifiableList(daftarWilayah); }
-    public List<Warga> getDaftarWarga() { return Collections.unmodifiableList(daftarWarga); }
-    public List<Sampah> getDaftarSampah() { return Collections.unmodifiableList(daftarSampah); }
-    public List<ProdukDaurUlang> getDaftarKerajinan() { return Collections.unmodifiableList(daftarKerajinan); }
-    public List<SetoranSampah> getDaftarSetoran() { return Collections.unmodifiableList(daftarSetoran); }
-    public List<CatatanProduksi> getDaftarProduksi() { return Collections.unmodifiableList(daftarProduksi); }
-    public List<PenjualanProduk> getDaftarPenjualan() { return Collections.unmodifiableList(daftarPenjualan); }
+    public String getAlamat() {
+        return alamat;
+    }
+    public double getSaldo() {
+        return saldo;
+    }
+    public List<Wilayah> getDaftarWilayah() {
+        return Collections.unmodifiableList(daftarWilayah);
+    }
+    public List<Warga> getDaftarWarga() {
+        return Collections.unmodifiableList(daftarWarga);
+    }
+    public List<Sampah> getDaftarSampah() {
+        return Collections.unmodifiableList(daftarSampah);
+    }
+    public List<ProdukDaurUlang> getDaftarKerajinan() {
+        return Collections.unmodifiableList(daftarKerajinan);
+    }
+    public List<SetoranSampah> getDaftarSetoran() {
+        return Collections.unmodifiableList(daftarSetoran);
+    }
+    public List<CatatanProduksi> getDaftarProduksi() {
+        return Collections.unmodifiableList(daftarProduksi);
+    }
+    public List<PenjualanProduk> getDaftarPenjualan() {
+        return Collections.unmodifiableList(daftarPenjualan);
+    }
 
     public void tambahWilayah(Wilayah w) {
         if (w != null && !daftarWilayah.contains(w)) daftarWilayah.add(w);
@@ -49,7 +67,9 @@ public class Mitra extends User {
         return daftarWarga.contains(w) || w.getMitraTerdaftar() == this;
     }
 
-    public void tambahSampah(Sampah s) { daftarSampah.add(s); }
+    public void tambahSampah(Sampah s) {
+        daftarSampah.add(s);
+    }
 
     public Sampah cariSampahByNama(String namaSampah) {
         if (namaSampah == null) return null;

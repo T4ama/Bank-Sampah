@@ -104,9 +104,20 @@ public class ProduksiPanel extends JPanel {
 
         cbBlueprint.addActionListener(e -> perbaruiSimulasi());
         tfJumlahBatch.getDocument().addDocumentListener(new DocumentListener() {
-            @Override public void insertUpdate(DocumentEvent e) { perbaruiSimulasi(); }
-            @Override public void removeUpdate(DocumentEvent e) { perbaruiSimulasi(); }
-            @Override public void changedUpdate(DocumentEvent e) { perbaruiSimulasi(); }
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                perbaruiSimulasi();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                perbaruiSimulasi();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                perbaruiSimulasi();
+            }
         });
 
         refresh();
@@ -378,9 +389,20 @@ public class ProduksiPanel extends JPanel {
                 perbaruiSimulasi();
             });
             tfJumlah.getDocument().addDocumentListener(new DocumentListener() {
-                @Override public void insertUpdate(DocumentEvent e) { perbaruiSimulasi(); }
-                @Override public void removeUpdate(DocumentEvent e) { perbaruiSimulasi(); }
-                @Override public void changedUpdate(DocumentEvent e) { perbaruiSimulasi(); }
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    perbaruiSimulasi();
+                }
+
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    perbaruiSimulasi();
+                }
+
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    perbaruiSimulasi();
+                }
             });
 
             JButton btnHapus = new JButton("Hapus");

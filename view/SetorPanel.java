@@ -202,9 +202,20 @@ public class SetorPanel extends JPanel {
 
             cbSampah.addActionListener(e -> hitungTotalKeseluruhan());
             tfBerat.getDocument().addDocumentListener(new DocumentListener() {
-                @Override public void insertUpdate(DocumentEvent e) { hitungTotalKeseluruhan(); }
-                @Override public void removeUpdate(DocumentEvent e) { hitungTotalKeseluruhan(); }
-                @Override public void changedUpdate(DocumentEvent e) { hitungTotalKeseluruhan(); }
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    hitungTotalKeseluruhan();
+                }
+
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    hitungTotalKeseluruhan();
+                }
+
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    hitungTotalKeseluruhan();
+                }
             });
 
             JButton btnHapus = new JButton("Hapus");

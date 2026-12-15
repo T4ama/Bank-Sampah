@@ -23,10 +23,18 @@ public class Warga extends User {
         setMitraTerdaftar(mitraTerdaftar);
     }
 
-    public double getSaldo() { return saldo; }
-    public Mitra getMitraTerdaftar() { return mitraTerdaftar; }
-    public List<SetoranSampah> getDaftarSetoran() { return Collections.unmodifiableList(daftarSetoran); }
-    public List<PenarikanSaldo> getDaftarPenarikan() { return Collections.unmodifiableList(daftarPenarikan); }
+    public double getSaldo() {
+        return saldo;
+    }
+    public Mitra getMitraTerdaftar() {
+        return mitraTerdaftar;
+    }
+    public List<SetoranSampah> getDaftarSetoran() {
+        return Collections.unmodifiableList(daftarSetoran);
+    }
+    public List<PenarikanSaldo> getDaftarPenarikan() {
+        return Collections.unmodifiableList(daftarPenarikan);
+    }
 
     public void setMitraTerdaftar(Mitra mitra) {
         this.mitraTerdaftar = mitra;

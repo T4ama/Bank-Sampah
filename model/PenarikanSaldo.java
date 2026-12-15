@@ -24,12 +24,24 @@ public class PenarikanSaldo implements Transaksi {
         this.saldoSesudah = saldoSesudah;
     }
 
-    public int getIdPenarikan() { return idPenarikan; }
-    public LocalDateTime getTanggalPenarikan() { return tanggalPenarikan; }
-    public Warga getWarga() { return warga; }
-    public double getNominal() { return nominal; }
-    public double getSaldoSebelum() { return saldoSebelum; }
-    public double getSaldoSesudah() { return saldoSesudah; }
+    public int getIdPenarikan() {
+        return idPenarikan;
+    }
+    public LocalDateTime getTanggalPenarikan() {
+        return tanggalPenarikan;
+    }
+    public Warga getWarga() {
+        return warga;
+    }
+    public double getNominal() {
+        return nominal;
+    }
+    public double getSaldoSebelum() {
+        return saldoSebelum;
+    }
+    public double getSaldoSesudah() {
+        return saldoSesudah;
+    }
 
     @Override
     public double hitungTotalNominal() {

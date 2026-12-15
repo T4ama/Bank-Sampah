@@ -37,20 +37,44 @@ public class DataRepository {
     private int seqUser = 1, seqWilayah = 1, seqSampah = 1, seqSetoran = 1,
             seqProduk = 1, seqPenjualan = 1, seqProduksi = 1, seqBlueprint = 1, seqPenarikan = 1;
 
-    public int nextUserId() { return seqUser++; }
-    public int nextWilayahId() { return seqWilayah++; }
-    public int nextSampahId() { return seqSampah++; }
-    public int nextSetoranId() { return seqSetoran++; }
-    public int nextProdukId() { return seqProduk++; }
-    public int nextPenjualanId() { return seqPenjualan++; }
-    public int nextProduksiId() { return seqProduksi++; }
-    public int nextPenarikanId() { return seqPenarikan++; }
-    public String nextBlueprintId() { return String.format("BP-%03d", seqBlueprint++); }
+    public int nextUserId() {
+        return seqUser++;
+    }
+    public int nextWilayahId() {
+        return seqWilayah++;
+    }
+    public int nextSampahId() {
+        return seqSampah++;
+    }
+    public int nextSetoranId() {
+        return seqSetoran++;
+    }
+    public int nextProdukId() {
+        return seqProduk++;
+    }
+    public int nextPenjualanId() {
+        return seqPenjualan++;
+    }
+    public int nextProduksiId() {
+        return seqProduksi++;
+    }
+    public int nextPenarikanId() {
+        return seqPenarikan++;
+    }
+    public String nextBlueprintId() {
+        return String.format("BP-%03d", seqBlueprint++);
+    }
 
     // --- Manajemen User & Autentikasi ---
-    public void simpanUser(User u) { users.put(u.getUsername().toLowerCase(), u); }
-    public User cariUser(String username) { return users.get(username.toLowerCase()); }
-    public boolean usernameAda(String username) { return users.containsKey(username.toLowerCase()); }
+    public void simpanUser(User u) {
+        users.put(u.getUsername().toLowerCase(), u);
+    }
+    public User cariUser(String username) {
+        return users.get(username.toLowerCase());
+    }
+    public boolean usernameAda(String username) {
+        return users.containsKey(username.toLowerCase());
+    }
 
     public User login(String username, String password) {
         String u = FormatUtil.wajibIsi(username, "Username");
@@ -190,15 +214,27 @@ public class DataRepository {
         return baru;
     }
 
-    public void simpanWilayah(Wilayah w) { daftarWilayah.add(w); }
-    public List<Wilayah> getDaftarWilayah() { return Collections.unmodifiableList(daftarWilayah); }
+    public void simpanWilayah(Wilayah w) {
+        daftarWilayah.add(w);
+    }
+    public List<Wilayah> getDaftarWilayah() {
+        return Collections.unmodifiableList(daftarWilayah);
+    }
 
-    public void simpanSampahKatalog(Sampah s) { katalogSampah.add(s); }
-    public List<Sampah> getKatalogSampah() { return Collections.unmodifiableList(katalogSampah); }
+    public void simpanSampahKatalog(Sampah s) {
+        katalogSampah.add(s);
+    }
+    public List<Sampah> getKatalogSampah() {
+        return Collections.unmodifiableList(katalogSampah);
+    }
 
     // --- Manajemen Blueprint ---
-    public void simpanBlueprint(BlueprintKerajinan bp) { daftarBlueprint.add(bp); }
-    public List<BlueprintKerajinan> getSemuaBlueprint() { return Collections.unmodifiableList(daftarBlueprint); }
+    public void simpanBlueprint(BlueprintKerajinan bp) {
+        daftarBlueprint.add(bp);
+    }
+    public List<BlueprintKerajinan> getSemuaBlueprint() {
+        return Collections.unmodifiableList(daftarBlueprint);
+    }
 
     public BlueprintKerajinan buatBlueprintBaru(String namaProduk, String kategori, String deskripsi,
                                                 String estimasiHasilTeks, String hargaJualTeks,

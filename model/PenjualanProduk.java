@@ -30,10 +30,18 @@ public class PenjualanProduk implements Transaksi {
         this.totalPenjualan = hargaSatuan * jumlahTerjual;
     }
 
-    public int getIdPenjualan() { return idPenjualan; }
-    public String getNamaMarketplace() { return namaMarketplace; }
-    public ProdukDaurUlang getKerajinan() { return kerajinan; }
-    public int getJumlahTerjual() { return jumlahTerjual; }
+    public int getIdPenjualan() {
+        return idPenjualan;
+    }
+    public String getNamaMarketplace() {
+        return namaMarketplace;
+    }
+    public ProdukDaurUlang getKerajinan() {
+        return kerajinan;
+    }
+    public int getJumlahTerjual() {
+        return jumlahTerjual;
+    }
 
     public void prosesPenjualan() throws StokTidakCukupException {
         if (sudahDiproses) throw new ValidasiException("Penjualan #" + idPenjualan + " sudah diproses.");

@@ -15,11 +15,21 @@ public class Wilayah {
         this.kelurahan = kelurahan;
     }
 
-    public int getIdWilayah() { return idWilayah; }
-    public String getProvinsi() { return provinsi; }
-    public String getKota() { return kota; }
-    public String getKecamatan() { return kecamatan; }
-    public String getKelurahan() { return kelurahan; }
+    public int getIdWilayah() {
+        return idWilayah;
+    }
+    public String getProvinsi() {
+        return provinsi;
+    }
+    public String getKota() {
+        return kota;
+    }
+    public String getKecamatan() {
+        return kecamatan;
+    }
+    public String getKelurahan() {
+        return kelurahan;
+    }
 
     public boolean sama(String prov, String kt, String kec, String kel) {
         return provinsi.equalsIgnoreCase(prov) && kota.equalsIgnoreCase(kt)

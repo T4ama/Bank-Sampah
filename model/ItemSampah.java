@@ -9,6 +9,10 @@ public class ItemSampah {
         this.jumlah = jumlah;
     }
 
-    public Sampah getSampah() { return sampah; }
-    public double getJumlah() { return jumlah; }
+    public Sampah getSampah() {
+        return sampah;
+    }
+    public double getJumlah() {
+        return jumlah;
+    }
 }

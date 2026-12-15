@@ -27,13 +27,27 @@ public class Sampah {
         this.stokMinimum = Math.max(0, stokMinimum);
     }
 
-    public int getIdSampah() { return idSampah; }
-    public String getNamaSampah() { return namaSampah; }
-    public String getKategori() { return kategori; }
-    public String getSatuan() { return satuan; }
-    public double getHargaPerKg() { return hargaPerKg; }
-    public double getStokTersedia() { return stokTersedia; }
-    public double getStokMinimum() { return stokMinimum; }
+    public int getIdSampah() {
+        return idSampah;
+    }
+    public String getNamaSampah() {
+        return namaSampah;
+    }
+    public String getKategori() {
+        return kategori;
+    }
+    public String getSatuan() {
+        return satuan;
+    }
+    public double getHargaPerKg() {
+        return hargaPerKg;
+    }
+    public double getStokTersedia() {
+        return stokTersedia;
+    }
+    public double getStokMinimum() {
+        return stokMinimum;
+    }
 
     public String getStatusStok() {
         if (stokTersedia <= 0) return "STOK HABIS";

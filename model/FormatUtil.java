@@ -20,7 +20,8 @@ public final class FormatUtil {
         NF.setMaximumFractionDigits(2);
     }
 
-    private FormatUtil() { }
+    private FormatUtil() {
+    }
 
     public static String rp(double nilai) {
         return "Rp " + NF.format(nilai);

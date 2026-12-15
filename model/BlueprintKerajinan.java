@@ -32,13 +32,27 @@ public class BlueprintKerajinan {
         this.daftarBahan.addAll(bahanAwal);
     }
 
-    public String getIdBlueprint() { return idBlueprint; }
-    public String getNamaProduk() { return namaProduk; }
-    public String getKategori() { return kategori; }
-    public String getDeskripsi() { return deskripsi; }
-    public int getEstimasiHasilPerBatch() { return estimasiHasilPerBatch; }
-    public double getHargaJual() { return hargaJual; }
-    public List<BahanBlueprint> getDaftarBahan() { return Collections.unmodifiableList(daftarBahan); }
+    public String getIdBlueprint() {
+        return idBlueprint;
+    }
+    public String getNamaProduk() {
+        return namaProduk;
+    }
+    public String getKategori() {
+        return kategori;
+    }
+    public String getDeskripsi() {
+        return deskripsi;
+    }
+    public int getEstimasiHasilPerBatch() {
+        return estimasiHasilPerBatch;
+    }
+    public double getHargaJual() {
+        return hargaJual;
+    }
+    public List<BahanBlueprint> getDaftarBahan() {
+        return Collections.unmodifiableList(daftarBahan);
+    }
 
     @Override
     public String toString() {

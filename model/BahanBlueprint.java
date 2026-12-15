@@ -19,9 +19,15 @@ public class BahanBlueprint {
         this.satuan = (satuan == null || satuan.trim().isEmpty()) ? "kg" : satuan.trim().toLowerCase();
     }
 
-    public String getNamaSampah() { return namaSampah; }
-    public double getJumlahPerUnit() { return jumlahPerUnit; }
-    public String getSatuan() { return satuan; }
+    public String getNamaSampah() {
+        return namaSampah;
+    }
+    public double getJumlahPerUnit() {
+        return jumlahPerUnit;
+    }
+    public String getSatuan() {
+        return satuan;
+    }
 
     public double keSatuanStok(Sampah sampah) {
         String satuanStok = (sampah != null && sampah.getSatuan() != null) ? sampah.getSatuan().toLowerCase() : "kg";

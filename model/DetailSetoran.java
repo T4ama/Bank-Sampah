@@ -17,8 +17,16 @@ public class DetailSetoran {
         this.subtotal = hargaSatuan * berat;
     }
 
-    public Sampah getSampah() { return sampah; }
-    public double getBerat() { return berat; }
-    public double getHargaSatuan() { return hargaSatuan; }
-    public double getSubtotal() { return subtotal; }
+    public Sampah getSampah() {
+        return sampah;
+    }
+    public double getBerat() {
+        return berat;
+    }
+    public double getHargaSatuan() {
+        return hargaSatuan;
+    }
+    public double getSubtotal() {
+        return subtotal;
+    }
 }

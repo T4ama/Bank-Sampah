@@ -11,7 +11,8 @@ public final class UIUtil {
     public static final Font FONT_BIASA = new Font("SansSerif", Font.PLAIN, 13);
     public static final Font FONT_MONO = new Font("Monospaced", Font.PLAIN, 13);
 
-    private UIUtil() { }
+    private UIUtil() {
+    }
 
     public static JPanel header(String judul, String subjudul) {
         JPanel p = new JPanel(new GridLayout(0, 1));

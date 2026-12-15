@@ -19,9 +19,15 @@ public class CatatanProduksi implements Transaksi {
             this.totalTerpakai = totalTerpakai;
         }
 
-        public Sampah getSampah() { return sampah; }
-        public double getJumlahPerUnit() { return jumlahPerUnit; }
-        public double getTotalTerpakai() { return totalTerpakai; }
+        public Sampah getSampah() {
+            return sampah;
+        }
+        public double getJumlahPerUnit() {
+            return jumlahPerUnit;
+        }
+        public double getTotalTerpakai() {
+            return totalTerpakai;
+        }
     }
 
     private final int idProduksi;
@@ -50,9 +56,15 @@ public class CatatanProduksi implements Transaksi {
         this.daftarBahanTerpakai = new ArrayList<>(daftarBahanTerpakai);
     }
 
-    public int getIdProduksi() { return idProduksi; }
-    public ProdukDaurUlang getProduk() { return produk; }
-    public int getJumlahDihasilkan() { return jumlahDihasilkan; }
+    public int getIdProduksi() {
+        return idProduksi;
+    }
+    public ProdukDaurUlang getProduk() {
+        return produk;
+    }
+    public int getJumlahDihasilkan() {
+        return jumlahDihasilkan;
+    }
     public List<DetailBahanTerpakai> getDaftarBahanTerpakai() {
         return Collections.unmodifiableList(daftarBahanTerpakai);
     }

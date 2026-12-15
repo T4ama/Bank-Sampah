@@ -34,16 +34,36 @@ public class ProdukDaurUlang {
         this.stok = 0;
     }
 
-    public int getIdKerajinan() { return idKerajinan; }
-    public String getIdBlueprint() { return idBlueprint; }
-    public String getNamaKerajinan() { return namaKerajinan; }
-    public String getKategori() { return kategori; }
-    public String getDeskripsi() { return deskripsi; }
-    public Map<Sampah, Double> getDaftarBahan() { return Collections.unmodifiableMap(daftarBahan); }
-    public double getHargaJual() { return hargaJual; }
-    public void setHargaJual(double hargaJual) { this.hargaJual = hargaJual; }
-    public int getStok() { return stok; }
-    public Mitra getMitra() { return mitra; }
+    public int getIdKerajinan() {
+        return idKerajinan;
+    }
+    public String getIdBlueprint() {
+        return idBlueprint;
+    }
+    public String getNamaKerajinan() {
+        return namaKerajinan;
+    }
+    public String getKategori() {
+        return kategori;
+    }
+    public String getDeskripsi() {
+        return deskripsi;
+    }
+    public Map<Sampah, Double> getDaftarBahan() {
+        return Collections.unmodifiableMap(daftarBahan);
+    }
+    public double getHargaJual() {
+        return hargaJual;
+    }
+    public void setHargaJual(double hargaJual) {
+        this.hargaJual = hargaJual;
+    }
+    public int getStok() {
+        return stok;
+    }
+    public Mitra getMitra() {
+        return mitra;
+    }
 
     public void tambahStok(int jumlah) {
         if (jumlah <= 0) throw new ValidasiException("Jumlah penambahan stok harus lebih dari 0.");

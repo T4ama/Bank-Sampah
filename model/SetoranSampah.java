@@ -44,13 +44,27 @@ public class SetoranSampah implements Transaksi {
         this.totalHarga = hargaAkumulasi;
     }
 
-    public int getIdSetoran() { return idSetoran; }
-    public LocalDateTime getTanggalSetoran() { return tanggalSetoran; }
-    public List<DetailSetoran> getDaftarDetail() { return Collections.unmodifiableList(daftarDetail); }
-    public double getTotalBerat() { return totalBerat; }
-    public double getTotalHarga() { return totalHarga; }
-    public Mitra getMitra() { return mitra; }
-    public Warga getWarga() { return warga; }
+    public int getIdSetoran() {
+        return idSetoran;
+    }
+    public LocalDateTime getTanggalSetoran() {
+        return tanggalSetoran;
+    }
+    public List<DetailSetoran> getDaftarDetail() {
+        return Collections.unmodifiableList(daftarDetail);
+    }
+    public double getTotalBerat() {
+        return totalBerat;
+    }
+    public double getTotalHarga() {
+        return totalHarga;
+    }
+    public Mitra getMitra() {
+        return mitra;
+    }
+    public Warga getWarga() {
+        return warga;
+    }
 
     public void prosesSetoran() throws SaldoTidakCukupException {
         if (sudahDiproses) throw new ValidasiException("Setoran #" + idSetoran + " sudah diproses.");
